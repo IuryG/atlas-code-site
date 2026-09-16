@@ -1,0 +1,45 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 8000,
+      "title": "LP Atlas Code — desktop",
+      "expand": "fill",
+      "print": "flow",
+      "is_interactive": true
+    },
+    {
+      "file": "Mobile.dc.html",
+      "x": 1560,
+      "y": 0,
+      "w": 390,
+      "h": 8000,
+      "title": "LP Atlas Code — mobile 390",
+      "expand": "fill",
+      "print": "flow",
+      "is_interactive": true
+    }
+  ],
+  "annotations": [
+    {
+      "id": "nota-direcao",
+      "x": 0,
+      "y": -230,
+      "w": 1440,
+      "text": "ABRA EXPANDIDO. A animação depende de rolagem — na vista de canvas o quadro é renderizado inteiro, sem rolar, e a página congela no primeiro instante. Por isso a abertura volta a ser focada.\n\nMOVIMENTO — 64 elementos entram conforme você desce, em 5 gramáticas diferentes: títulos abrem por máscara de baixo pra cima; os 6 itens de dor entram por varredura lateral; listas e cartões sobem escalonados (55ms entre irmãos, teto de 420ms); as marcas de seção são traçadas da esquerda; o visto da garantia é desenhado.\nCONTADORES — +1.000, 4,9, 30 dias e o total de R$ 3.782 contam do zero ao entrar na tela, com desaceleração cúbica em 1,2s.\nA PILHA DA OFERTA imprime como recibo: linha a linha, fechando na régua dupla. Cada linha acende ao passar o mouse.\nA ESFERA acompanha o cursor com amortecimento, além de girar sozinha.\nTUDO por IntersectionObserver, não por animation-timeline: funciona mesmo sem scrollport. Há uma rede de segurança: se o observador nunca disparar, tudo é revelado à força em 3,5s — nada pode ficar invisível.\nSem JS ou com prefers-reduced-motion, nada se esconde: a página nasce inteira."
+    },
+    {
+      "id": "nota-placeholders",
+      "x": 1560,
+      "y": -230,
+      "w": 390,
+      "text": "PEÇA DEMONSTRATIVA DE PORTFÓLIO. Todos os dados concretos da página são FICTÍCIOS, criados para a demo: os 3 depoimentos e seus autores, a nota 4,9, as 40 vagas por turma, os dois mentores, a história de abertura e os valores do stack. Nada disso é resultado real de aluno.\nO CNPJ ficou mascarado de propósito (00.000.000/0001-00) — número de CNPJ inventado pode colidir com empresa real.\nSe esta página virar uma LP de vendas de verdade, TODOS esses dados precisam ser substituídos por informação verificável antes de ir ao ar."
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

@@ -1,0 +1,563 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: #FFE14D; }
+    .pg { overflow-x: hidden; }
+    a { color: #1B34C4; text-decoration: none; }
+    a:hover { color: #101010; }
+    .wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding-inline: clamp(18px, 4.6vw, 64px); }
+    .g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 22px); }
+    .g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 22px); }
+    .hero-g { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: clamp(24px, 3.4vw, 52px); align-items: start; }
+    .price-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 22px); }
+    .nav-links { display: flex; gap: 26px; align-items: center; }
+    .burger { display: none; }
+    @media (max-width: 1000px) { .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 900px)  { .hero-g { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 860px)  { .nav-links { display: none; } .burger { display: flex; } }
+    @media (max-width: 760px)  { .g2 { grid-template-columns: minmax(0, 1fr); } .price-g { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 640px)  { .g3 { grid-template-columns: minmax(0, 1fr); } }
+    details > summary { list-style: none; cursor: pointer; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .plus { transform: rotate(45deg); }
+    .plus { transition: transform .2s ease; }
+    .ph-off .ph { outline: none !important; border-style: solid !important; border-color: transparent !important; background: transparent !important; }
+    .ph-off .ph-tag { display: none !important; }
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion: no-preference) {
+        .fu { opacity: 0; transform: translateY(24px); animation: fu .75s cubic-bezier(.2,.8,.3,1) forwards; animation-timeline: view(); animation-range: entry 0% entry 50%; }
+        .drift { animation: drift linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+      }
+    }
+    @keyframes fu { to { opacity: 1; transform: none; } }
+    @keyframes drift { from { transform: translate(18px, 34px) rotate(45deg); } to { transform: translate(-18px, -34px) rotate(45deg); } }
+  </style>
+</helmet>
+
+<div class="pg {{phClass}}" style="--bg: {{fundo}}; --ac: {{accent}}; background: var(--bg); color: #101010; font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif;">
+
+  <header style="background: var(--bg); border-bottom: 3px solid #101010;">
+    <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 74px;">
+      <span style="font-weight: 800; font-size: 17px; letter-spacing: -0.022em; text-transform: uppercase;">Atlas Code</span>
+      <nav class="nav-links" style="font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em;">
+        <a href="#metodo" style="color: #101010;">Método</a>
+        <a href="#provas" style="color: #101010;">Provas</a>
+        <a href="#oferta" style="color: #101010;">Oferta</a>
+        <a href="#faq" style="color: #101010;">Dúvidas</a>
+      </nav>
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <a href="#oferta" style="font-weight: 800; font-size: 12.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--bg); background: #101010; padding: 14px 20px; min-height: 46px; display: inline-flex; align-items: center;">Quero entrar</a>
+        <button class="burger" type="button" aria-label="Menu" style="width: 46px; height: 46px; align-items: center; justify-content: center; background: transparent; border: 3px solid #101010; cursor: pointer;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#101010" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section style="background: var(--bg); border-bottom: 3px solid #101010; position: relative; overflow: hidden;">
+    <div class="drift" aria-hidden="true" style="position: absolute; top: 8%; right: -90px; width: 380px; height: 380px; pointer-events: none; transform: rotate(45deg);">
+      <svg width="380" height="380" viewBox="0 0 380 380" fill="none" stroke="var(--ac)" stroke-width="3" opacity="0.32">
+        <rect x="10" y="10" width="360" height="360"></rect>
+        <rect x="70" y="70" width="240" height="240"></rect>
+        <rect x="130" y="130" width="120" height="120"></rect>
+      </svg>
+    </div>
+
+    <div class="wrap" style="position: relative; padding-block: clamp(42px, 6vw, 88px);">
+      <div class="hero-g">
+        <div>
+          <span style="display: inline-block; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--bg); background: var(--ac); padding: 9px 14px; transform: rotate(-2deg); margin-bottom: clamp(22px, 2.8vw, 32px);">Curso de criação de sites com IA</span>
+
+          <h1 style="font-weight: 800; font-size: clamp(38px, 6.6vw, 86px); line-height: 0.94; letter-spacing: -0.042em; text-transform: uppercase; margin: 0;">Do zero ao seu primeiro site no ar em <span style="background: var(--ac); color: var(--bg); padding: 0 10px; display: inline-block;">7 dias</span></h1>
+
+          <p style="font-size: clamp(16px, 1.3vw, 19px); font-weight: 500; line-height: 1.55; max-width: 52ch; margin: clamp(22px, 2.6vw, 30px) 0 0;">O Atlas Code te dá a rota exata pra construir sites usando IA — mesmo que você nunca tenha escrito uma linha de código na vida.</p>
+
+          <p style="font-size: clamp(16px, 1.3vw, 19px); font-weight: 500; line-height: 1.55; max-width: 52ch; margin: 12px 0 0;">E quando você travar, tem mentoria individual do outro lado. Não um fórum. Não um bot. <strong style="font-weight: 800;">Uma pessoa.</strong></p>
+
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin-top: clamp(30px, 3.4vw, 42px);">
+            <a href="#oferta" style="font-weight: 800; font-size: clamp(14px, 1.1vw, 16px); letter-spacing: 0.04em; text-transform: uppercase; color: var(--bg); background: #101010; padding: 21px 38px; min-height: 60px; display: inline-flex; align-items: center; box-shadow: 7px 7px 0 var(--ac);">Quero começar agora</a>
+            <p style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 12px; line-height: 1.6; margin: 0;">Acesso imediato<br>Garantia de 30 dias · Pix, cartão ou boleto</p>
+          </div>
+        </div>
+
+        <aside style="display: flex; flex-direction: column; gap: clamp(12px, 1.6vw, 18px);">
+          <div style="background: #101010; color: var(--bg); padding: clamp(18px, 2vw, 24px);">
+            <p style="font-weight: 800; font-size: clamp(32px, 3.4vw, 44px); line-height: 1; letter-spacing: -0.038em; margin: 0;">+1.000</p>
+            <p style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 10.5px; letter-spacing: 0.13em; text-transform: uppercase; margin: 8px 0 0;">alunos já passaram</p>
+          </div>
+          <div class="ph" style="background: #FFFFFF; border: 3px dashed #101010; padding: clamp(18px, 2vw, 24px);">
+            <p style="font-weight: 800; font-size: clamp(32px, 3.4vw, 44px); line-height: 1; letter-spacing: -0.038em; margin: 0; color: var(--ac);">[NOTA]</p>
+            <p style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 10.5px; letter-spacing: 0.13em; text-transform: uppercase; margin: 8px 0 0; color: #4A4A44;">avaliação média</p>
+          </div>
+          <div style="background: var(--ac); color: var(--bg); padding: clamp(18px, 2vw, 24px);">
+            <p style="font-weight: 800; font-size: clamp(32px, 3.4vw, 44px); line-height: 1; letter-spacing: -0.038em; margin: 0;">30 dias</p>
+            <p style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 10.5px; letter-spacing: 0.13em; text-transform: uppercase; margin: 8px 0 0;">pra pedir tudo de volta</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: #FFFFFF; border-bottom: 3px solid #101010;">
+    <div class="wrap" style="padding-block: clamp(50px, 7vw, 100px);">
+      <div class="fu" style="max-width: 62ch;">
+        <p style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #4A4A44; margin: 0 0 clamp(24px, 2.8vw, 34px);">00 — Por que você ainda não começou</p>
+
+        <p style="font-weight: 800; font-size: clamp(21px, 2.4vw, 32px); line-height: 1.15; letter-spacing: -0.028em; text-transform: uppercase; margin: 0 0 24px;">Você já decidiu que quer aprender a programar. Isso já aconteceu.</p>
+
+        <p style="font-size: clamp(16px, 1.2vw, 18px); font-weight: 500; line-height: 1.62; margin: 0 0 18px;">O problema é o passo seguinte: você abre o YouTube, acha 40 caminhos diferentes, começa um curso de lógica de programação, chega na aula 6 e fecha. Três meses depois, tenta de novo. Mesmo ciclo.</p>
+
+        <p style="font-weight: 800; font-size: clamp(22px, 2.6vw, 36px); line-height: 1.08; letter-spacing: -0.032em; text-transform: uppercase; margin: 30px 0; color: var(--ac);">Não é falta de vontade. É falta de mapa.</p>
+
+        <p style="font-size: clamp(16px, 1.2vw, 18px); font-weight: 500; line-height: 1.62; margin: 0 0 18px;">Hoje a IA escreve o código por você. O que separa quem entrega sites de quem continua assistindo aula é saber <strong style="font-weight: 800;">o que pedir, em que ordem, e o que fazer quando a resposta vem errada.</strong></p>
+
+        <p style="font-size: clamp(16px, 1.2vw, 18px); font-weight: 500; line-height: 1.62; margin: 0;">É exatamente isso que o Atlas Code ensina.</p>
+      </div>
+
+      <div class="ph fu" style="margin-top: clamp(30px, 3.6vw, 44px); max-width: 62ch; border: 3px dashed #101010; padding: clamp(18px, 2.2vw, 26px);">
+        <p class="ph-tag" style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--bg); background: var(--ac); display: inline-block; padding: 6px 10px; margin: 0 0 14px;">A preencher</p>
+        <p style="font-size: 15.5px; font-weight: 500; line-height: 1.6; margin: 0;">[SUA HISTÓRIA — 3 a 4 linhas sobre como você começou travado e o que destravou. Tráfego frio compra de gente, não de logo.]</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: var(--ac); color: #FFFFFF; border-bottom: 3px solid #101010;">
+    <div class="wrap" style="padding-block: clamp(50px, 7vw, 100px);">
+      <div class="fu" style="margin-bottom: clamp(30px, 3.6vw, 46px);">
+        <p style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bg); margin: 0 0 20px;">01 — A dor</p>
+        <h2 style="font-weight: 800; font-size: clamp(27px, 4vw, 52px); line-height: 0.98; letter-spacing: -0.035em; text-transform: uppercase; margin: 0; max-width: 19ch; color: #FFFFFF;">Se você chegou até aqui, já viveu pelo menos três destas</h2>
+      </div>
+
+      <div class="g2 fu">
+        <div style="background: #FFFFFF; color: #101010; padding: clamp(20px, 2.2vw, 26px); display: flex; gap: 16px;">
+          <span style="font-weight: 800; font-size: 26px; line-height: 1; letter-spacing: -0.04em; color: var(--ac); flex-shrink: 0;">01</span>
+          <p style="font-size: clamp(15.5px, 1.15vw, 17.5px); font-weight: 500; line-height: 1.5; margin: 0;">Você já <strong style="font-weight: 800;">começou</strong> um curso de programação. E parou antes do meio.</p>
+        </div>
+        <div style="background: #FFFFFF; color: #101010; padding: clamp(20px, 2.2vw, 26px); display: flex; gap: 16px;">
+          <span style="font-weight: 800; font-size: 26px; line-height: 1; letter-spacing: -0.04em; color: var(--ac); flex-shrink: 0;">02</span>
+          <p style="font-size: clamp(15.5px, 1.15vw, 17.5px); font-weight: 500; line-height: 1.5; margin: 0;">Você abre o editor de código, olha pra tela em branco e não sabe qual é a primeira linha.</p>
+        </div>
+        <div style="background: #FFFFFF; color: #101010; padding: clamp(20px, 2.2vw, 26px); display: flex; gap: 16px;">
+          <span style="font-weight: 800; font-size: 26px; line-height: 1; letter-spacing: -0.04em; color: var(--ac); flex-shrink: 0;">03</span>
+          <p style="font-size: clamp(15.5px, 1.15vw, 17.5px); font-weight: 500; line-height: 1.5; margin: 0;">Você pede pra IA fazer um site, ela devolve algo quebrado, e você não tem ideia do que pedir pra consertar.</p>
+        </div>
+        <div style="background: #FFFFFF; color: #101010; padding: clamp(20px, 2.2vw, 26px); display: flex; gap: 16px;">
+          <span style="font-weight: 800; font-size: 26px; line-height: 1; letter-spacing: -0.04em; color: var(--ac); flex-shrink: 0;">04</span>
+          <p style="font-size: clamp(15.5px, 1.15vw, 17.5px); font-weight: 500; line-height: 1.5; margin: 0;">Você vê gente ganhando R$ 2.000 num site que levou 3 dias e pensa: <em>“eu conseguiria, se soubesse por onde começar.”</em></p>
+        </div>
+        <div style="background: #FFFFFF; color: #101010; padding: clamp(20px, 2.2vw, 26px); display: flex; gap: 16px;">
+          <span style="font-weight: 800; font-size: 26px; line-height: 1; letter-spacing: -0.04em; color: var(--ac); flex-shrink: 0;">05</span>
+          <p style="font-size: clamp(15.5px, 1.15vw, 17.5px); font-weight: 500; line-height: 1.5; margin: 0;">Você tem medo de investir num curso e abandonar de novo — porque já aconteceu antes.</p>
+        </div>
+        <div style="background: #FFFFFF; color: #101010; padding: clamp(20px, 2.2vw, 26px); display: flex; gap: 16px;">
+          <span style="font-weight: 800; font-size: 26px; line-height: 1; letter-spacing: -0.04em; color: var(--ac); flex-shrink: 0;">06</span>
+          <p style="font-size: clamp(15.5px, 1.15vw, 17.5px); font-weight: 500; line-height: 1.5; margin: 0;">Toda vez que sai uma IA nova, bate aquela sensação de estar ficando pra trás.</p>
+        </div>
+      </div>
+
+      <p class="fu" style="font-weight: 800; font-size: clamp(20px, 2.4vw, 32px); line-height: 1.1; letter-spacing: -0.032em; text-transform: uppercase; margin: clamp(30px, 3.6vw, 46px) 0 0; max-width: 30ch; color: var(--bg);">Nenhuma dessas é problema de inteligência. Todas são problema de sequência.</p>
+    </div>
+  </section>
+
+  <section id="metodo" style="background: var(--bg); border-bottom: 3px solid #101010;">
+    <div class="wrap" style="padding-block: clamp(50px, 7vw, 100px);">
+      <div class="fu" style="margin-bottom: clamp(30px, 3.6vw, 46px);">
+        <p style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #6A5B10; margin: 0 0 20px;">02 — O método</p>
+        <h2 style="font-weight: 800; font-size: clamp(27px, 4vw, 52px); line-height: 0.98; letter-spacing: -0.035em; text-transform: uppercase; margin: 0 0 18px; max-width: 17ch;">O nome não é decoração. Atlas é um mapa.</h2>
+        <p style="font-size: clamp(16px, 1.2vw, 18px); font-weight: 500; line-height: 1.6; margin: 0; max-width: 54ch;">O curso é construído em cima de três movimentos, nessa ordem.</p>
+      </div>
+
+      <div class="g3 fu">
+        <article style="background: #FFFFFF; border: 3px solid #101010; padding: clamp(20px, 2.2vw, 28px); box-shadow: 7px 7px 0 var(--ac);">
+          <p style="font-weight: 800; font-size: clamp(38px, 3.6vw, 48px); line-height: 1; letter-spacing: -0.045em; margin: 0 0 16px; color: var(--ac);">01</p>
+          <h3 style="font-weight: 800; font-size: clamp(19px, 1.9vw, 25px); line-height: 1.08; letter-spacing: -0.028em; text-transform: uppercase; margin: 0 0 10px;">Rota</h3>
+          <p style="font-weight: 800; font-size: 12.5px; line-height: 1.4; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ac); margin: 0 0 14px;">Você para de escolher o caminho</p>
+          <p style="font-size: 15.5px; font-weight: 500; line-height: 1.58; margin: 0;">Uma trilha única, na ordem certa, do primeiro clique ao site publicado. Sem “escolha sua jornada”. Sem 40 abas abertas. Você abre a aula 1 e segue.</p>
+        </article>
+
+        <article style="background: #FFFFFF; border: 3px solid #101010; padding: clamp(20px, 2.2vw, 28px); box-shadow: 7px 7px 0 var(--ac);">
+          <p style="font-weight: 800; font-size: clamp(38px, 3.6vw, 48px); line-height: 1; letter-spacing: -0.045em; margin: 0 0 16px; color: var(--ac);">02</p>
+          <h3 style="font-weight: 800; font-size: clamp(19px, 1.9vw, 25px); line-height: 1.08; letter-spacing: -0.028em; text-transform: uppercase; margin: 0 0 10px;">Build</h3>
+          <p style="font-weight: 800; font-size: 12.5px; line-height: 1.4; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ac); margin: 0 0 14px;">Você constrói desde a primeira semana</p>
+          <p style="font-size: 15.5px; font-weight: 500; line-height: 1.58; margin: 0;">Nada de 20 aulas de teoria antes de tocar em código. Na primeira semana você tem um site real, no ar, com seu nome nele. O aprendizado vem de construir, não de assistir.</p>
+        </article>
+
+        <article style="background: #FFFFFF; border: 3px solid #101010; padding: clamp(20px, 2.2vw, 28px); box-shadow: 7px 7px 0 var(--ac);">
+          <p style="font-weight: 800; font-size: clamp(38px, 3.6vw, 48px); line-height: 1; letter-spacing: -0.045em; margin: 0 0 16px; color: var(--ac);">03</p>
+          <h3 style="font-weight: 800; font-size: clamp(19px, 1.9vw, 25px); line-height: 1.08; letter-spacing: -0.028em; text-transform: uppercase; margin: 0 0 10px;">Mentoria</h3>
+          <p style="font-weight: 800; font-size: 12.5px; line-height: 1.4; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ac); margin: 0 0 14px;">Quando a IA erra, um humano destrava</p>
+          <p style="font-size: 15.5px; font-weight: 500; line-height: 1.58; margin: 0 0 12px;">A IA vai errar. Vai gerar código que não roda. E é exatamente nesse minuto que 90% das pessoas desistem — porque não existe ninguém pra perguntar.</p>
+          <p style="font-size: 15.5px; font-weight: 500; line-height: 1.58; margin: 0;">No Atlas Code existe. Mentoria individual pra você mandar seu erro, sua dúvida, seu projeto — e sair do lugar no mesmo dia.</p>
+        </article>
+      </div>
+
+      <blockquote class="fu" style="margin: clamp(34px, 4.4vw, 58px) 0 0; background: #101010; color: var(--bg); padding: clamp(26px, 3.2vw, 44px);">
+        <p style="font-weight: 800; font-size: clamp(22px, 3vw, 40px); line-height: 1.04; letter-spacing: -0.036em; text-transform: uppercase; margin: 0; max-width: 22ch;">Todo curso vende o prompt mágico. O Atlas Code te prepara pro que acontece <span style="color: var(--ac); background: var(--bg); padding: 0 8px;">depois</span> dele.</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <section style="background: #101010; color: #FFFFFF; border-bottom: 3px solid #101010;">
+    <div class="wrap" style="padding-block: clamp(50px, 7vw, 100px);">
+      <div class="fu" style="margin-bottom: clamp(30px, 3.6vw, 46px);">
+        <p style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bg); margin: 0 0 20px;">03 — O que muda</p>
+        <h2 style="font-weight: 800; font-size: clamp(27px, 4vw, 52px); line-height: 0.98; letter-spacing: -0.035em; text-transform: uppercase; margin: 0; max-width: 15ch; color: #FFFFFF;">Não é o que você recebe. É o que você passa a conseguir.</h2>
+      </div>
+
+      <div class="g2 fu">
+        <div style="display: flex; gap: 14px; padding: clamp(15px, 1.7vw, 20px) 0; border-bottom: 2px solid #2B2B26;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--bg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px;"><path d="M4 12.5 9.5 18 20 6.5"></path></svg>
+          <p style="font-size: 15.5px; font-weight: 500; line-height: 1.55; margin: 0; color: #C6C6BE;"><strong style="color: #FFFFFF; font-weight: 800;">Você para de procurar por onde começar</strong> — porque a ordem já está decidida pra você. Abre e segue.</p>
+        </div>
+        <div style="display: flex; gap: 14px; padding: clamp(15px, 1.7vw, 20px) 0; border-bottom: 2px solid #2B2B26;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--bg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px;"><path d="M4 12.5 9.5 18 20 6.5"></path></svg>
+          <p style="font-size: 15.5px; font-weight: 500; line-height: 1.55; margin: 0; color: #C6C6BE;"><strong style="color: #FFFFFF; font-weight: 800;">Você tem site no ar na primeira semana</strong> — algo real pra mostrar, mandar no WhatsApp, colocar no portfólio.</p>
+        </div>
+        <div style="display: flex; gap: 14px; padding: clamp(15px, 1.7vw, 20px) 0; border-bottom: 2px solid #2B2B26;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--bg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px;"><path d="M4 12.5 9.5 18 20 6.5"></path></svg>
+          <p style="font-size: 15.5px; font-weight: 500; line-height: 1.55; margin: 0; color: #C6C6BE;"><strong style="color: #FFFFFF; font-weight: 800;">Você nunca mais trava sozinho</strong> — o erro que travaria você por 4 dias vira uma pergunta de 10 minutos na mentoria.</p>
+        </div>
+        <div style="display: flex; gap: 14px; padding: clamp(15px, 1.7vw, 20px) 0; border-bottom: 2px solid #2B2B26;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--bg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px;"><path d="M4 12.5 9.5 18 20 6.5"></path></svg>
+          <p style="font-size: 15.5px; font-weight: 500; line-height: 1.55; margin: 0; color: #C6C6BE;"><strong style="color: #FFFFFF; font-weight: 800;">Você aprende a dirigir a IA, não a depender dela</strong> — entende o que ela fez, por isso consegue corrigir, adaptar e defender o trabalho pro cliente.</p>
+        </div>
+        <div style="display: flex; gap: 14px; padding: clamp(15px, 1.7vw, 20px) 0; border-bottom: 2px solid #2B2B26;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--bg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px;"><path d="M4 12.5 9.5 18 20 6.5"></path></svg>
+          <p style="font-size: 15.5px; font-weight: 500; line-height: 1.55; margin: 0; color: #C6C6BE;"><strong style="color: #FFFFFF; font-weight: 800;">Você pode cobrar por isso</strong> — o mesmo site que você constrói aprendendo é o site que você vende.</p>
+        </div>
+        <div style="display: flex; gap: 14px; padding: clamp(15px, 1.7vw, 20px) 0; border-bottom: 2px solid #2B2B26;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--bg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px;"><path d="M4 12.5 9.5 18 20 6.5"></path></svg>
+          <p style="font-size: 15.5px; font-weight: 500; line-height: 1.55; margin: 0; color: #C6C6BE;"><strong style="color: #FFFFFF; font-weight: 800;">Você deixa de ser quem tem medo da IA e vira quem usa a IA</strong> — a diferença entre ser substituído e ser procurado.</p>
+        </div>
+        <div style="display: flex; gap: 14px; padding: clamp(15px, 1.7vw, 20px) 0; border-bottom: 2px solid #2B2B26;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--bg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px;"><path d="M4 12.5 9.5 18 20 6.5"></path></svg>
+          <p style="font-size: 15.5px; font-weight: 500; line-height: 1.55; margin: 0; color: #C6C6BE;"><strong style="color: #FFFFFF; font-weight: 800;">Você não estuda sozinho</strong> — comunidade com gente no mesmo ponto que você, vendo o mesmo erro, no mesmo mês.</p>
+        </div>
+        <div style="display: flex; gap: 14px; padding: clamp(15px, 1.7vw, 20px) 0; border-bottom: 2px solid #2B2B26;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--bg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px;"><path d="M4 12.5 9.5 18 20 6.5"></path></svg>
+          <p style="font-size: 15.5px; font-weight: 500; line-height: 1.55; margin: 0; color: #C6C6BE;"><strong style="color: #FFFFFF; font-weight: 800;">Você não perde o acesso</strong> — no plano vitalício o conteúdo continua seu, em qualquer módulo, quantas vezes precisar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="provas" style="background: #FFFFFF; border-bottom: 3px solid #101010;">
+    <div class="wrap" style="padding-block: clamp(50px, 7vw, 100px);">
+      <div class="fu" style="margin-bottom: clamp(30px, 3.6vw, 46px);">
+        <p style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #4A4A44; margin: 0 0 20px;">04 — Quem já passou por aqui</p>
+        <h2 style="font-weight: 800; font-size: clamp(27px, 4vw, 52px); line-height: 0.98; letter-spacing: -0.035em; text-transform: uppercase; margin: 0;">+1.000 alunos já passaram pelo Atlas Code</h2>
+      </div>
+
+      <div class="g3 fu">
+        <figure class="ph" style="margin: 0; border: 3px dashed #101010; padding: clamp(18px, 2.2vw, 26px); display: flex; flex-direction: column; gap: 14px;">
+          <span class="ph-tag" style="align-self: flex-start; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--bg); background: var(--ac); padding: 6px 10px;">Depoimento 01</span>
+          <blockquote style="margin: 0; font-size: 15.5px; font-weight: 500; line-height: 1.55;">[PERFIL: zero experiência prévia. Foco em quanto tempo levou até o primeiro site no ar.]</blockquote>
+          <figcaption style="display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 6px;">
+            <span style="width: 42px; height: 42px; border: 3px dashed #101010; flex-shrink: 0;"></span>
+            <span style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 11px; line-height: 1.5; color: #4A4A44;">[NOME]<br>[CIDADE]</span>
+          </figcaption>
+        </figure>
+
+        <figure class="ph" style="margin: 0; border: 3px dashed #101010; padding: clamp(18px, 2.2vw, 26px); display: flex; flex-direction: column; gap: 14px;">
+          <span class="ph-tag" style="align-self: flex-start; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--bg); background: var(--ac); padding: 6px 10px;">Depoimento 02</span>
+          <blockquote style="margin: 0; font-size: 15.5px; font-weight: 500; line-height: 1.55;">[PERFIL: quem monetizou. Foco no valor do primeiro freela cobrado.]</blockquote>
+          <figcaption style="display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 6px;">
+            <span style="width: 42px; height: 42px; border: 3px dashed #101010; flex-shrink: 0;"></span>
+            <span style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 11px; line-height: 1.5; color: #4A4A44;">[NOME]<br>[CIDADE]</span>
+          </figcaption>
+        </figure>
+
+        <figure class="ph" style="margin: 0; border: 3px dashed #101010; padding: clamp(18px, 2.2vw, 26px); display: flex; flex-direction: column; gap: 14px;">
+          <span class="ph-tag" style="align-self: flex-start; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--bg); background: var(--ac); padding: 6px 10px;">Depoimento 03</span>
+          <blockquote style="margin: 0; font-size: 15.5px; font-weight: 500; line-height: 1.55;">[PERFIL: alguém que já tinha desistido de outro curso antes. Ideal que cite a mentoria.]</blockquote>
+          <figcaption style="display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 6px;">
+            <span style="width: 42px; height: 42px; border: 3px dashed #101010; flex-shrink: 0;"></span>
+            <span style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 11px; line-height: 1.5; color: #4A4A44;">[NOME]<br>[CIDADE]</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="ph fu" style="margin-top: clamp(20px, 2.4vw, 30px); border: 3px dashed #101010; padding: clamp(16px, 1.9vw, 22px); display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px;">
+        <span class="ph-tag" style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--bg); background: var(--ac); padding: 6px 10px;">Autoridade</span>
+        <span style="font-size: 15px; font-weight: 500; line-height: 1.5;">[NOMES E CREDENCIAIS DOS MENTORES — autoridade anônima não gera autoridade]</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="oferta" style="background: var(--bg); border-bottom: 3px solid #101010;">
+    <div class="wrap" style="padding-block: clamp(50px, 7vw, 100px);">
+      <div class="fu" style="margin-bottom: clamp(30px, 3.6vw, 44px);">
+        <p style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #6A5B10; margin: 0 0 20px;">05 — A oferta</p>
+        <h2 style="font-weight: 800; font-size: clamp(27px, 4vw, 52px); line-height: 0.98; letter-spacing: -0.035em; text-transform: uppercase; margin: 0;">Tudo que você recebe</h2>
+      </div>
+
+      <div class="fu" style="background: #FFFFFF; border: 3px solid #101010; padding: clamp(20px, 2.4vw, 32px);">
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; padding: 15px 0; border-bottom: 2px solid #E4E4DC;">
+          <span style="font-size: 16.5px; font-weight: 500; line-height: 1.4;">Trilha Atlas completa — do zero ao site no ar</span>
+          <span style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 13.5px; color: #4A4A44; white-space: nowrap;">R$ 997</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; padding: 15px 0; border-bottom: 2px solid #E4E4DC;">
+          <span style="font-size: 16.5px; font-weight: 500; line-height: 1.4;">Mentoria individual — sua dúvida, seu projeto</span>
+          <span style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 13.5px; color: #4A4A44; white-space: nowrap;">R$ 600</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; padding: 15px 0; border-bottom: 2px solid #E4E4DC;">
+          <span style="font-size: 16.5px; font-weight: 500; line-height: 1.4;">Mentorias ao vivo em grupo</span>
+          <span style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 13.5px; color: #4A4A44; white-space: nowrap;">R$ 897</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; padding: 15px 0; border-bottom: 2px solid #E4E4DC;">
+          <span style="font-size: 16.5px; font-weight: 500; line-height: 1.4;">Comunidade Atlas — alunos e mentores</span>
+          <span style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 13.5px; color: #4A4A44; white-space: nowrap;">R$ 397</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; padding: 15px 0; border-bottom: 2px solid #E4E4DC;">
+          <span style="font-size: 16.5px; font-weight: 500; line-height: 1.4;"><span style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 10.5px; letter-spacing: 0.1em; color: var(--bg); background: var(--ac); padding: 4px 8px; margin-right: 10px;">BÔNUS 1</span>Biblioteca de prompts testados <span style="color: #4A4A44;">— resolve “não sei o que pedir pra IA”</span></span>
+          <span style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 13.5px; color: #4A4A44; white-space: nowrap;">R$ 297</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; padding: 15px 0; border-bottom: 2px solid #E4E4DC;">
+          <span style="font-size: 16.5px; font-weight: 500; line-height: 1.4;"><span style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 10.5px; letter-spacing: 0.1em; color: var(--bg); background: var(--ac); padding: 4px 8px; margin-right: 10px;">BÔNUS 2</span>Kit Primeiro Freela — proposta, contrato e tabela de preços <span style="color: #4A4A44;">— resolve “e como eu cobro?”</span></span>
+          <span style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 13.5px; color: #4A4A44; white-space: nowrap;">R$ 397</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; padding: 15px 0; border-bottom: 3px solid #101010;">
+          <span style="font-size: 16.5px; font-weight: 500; line-height: 1.4;"><span style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 10.5px; letter-spacing: 0.1em; color: var(--bg); background: var(--ac); padding: 4px 8px; margin-right: 10px;">BÔNUS 3</span>Setup em 20 minutos <span style="color: #4A4A44;">— resolve “travei antes de começar”</span></span>
+          <span style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 13.5px; color: #4A4A44; white-space: nowrap;">R$ 197</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; padding: 20px 0 0;">
+          <span style="font-weight: 800; font-size: clamp(16px, 1.4vw, 20px); text-transform: uppercase; letter-spacing: -0.01em;">Valor total</span>
+          <span style="font-weight: 800; font-size: clamp(22px, 2.4vw, 32px); letter-spacing: -0.035em; text-decoration: line-through; text-decoration-color: var(--ac); text-decoration-thickness: 3px;">R$ 3.782</span>
+        </div>
+      </div>
+
+      <div class="price-g fu" style="margin-top: clamp(30px, 3.8vw, 50px);">
+        <div style="background: #FFFFFF; border: 3px solid #101010; padding: clamp(24px, 2.8vw, 36px); display: flex; flex-direction: column;">
+          <p style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: #4A4A44; margin: 0 0 18px;">Mensal</p>
+          <p style="font-weight: 800; font-size: clamp(36px, 4.2vw, 56px); line-height: 1; letter-spacing: -0.045em; margin: 0;">R$ 100<span style="font-size: 0.4em; color: #4A4A44; letter-spacing: -0.01em;">/mês</span></p>
+          <p style="font-size: 15.5px; font-weight: 500; line-height: 1.55; margin: 16px 0 24px;">Entra, testa, sai quando quiser. Sem fidelidade.</p>
+          <a href="#cta-final" style="margin-top: auto; font-weight: 800; font-size: 13.5px; letter-spacing: 0.04em; text-transform: uppercase; color: #101010; border: 3px solid #101010; padding: 17px 24px; min-height: 56px; display: inline-flex; align-items: center; justify-content: center;">Começar no mensal</a>
+        </div>
+
+        <div style="background: #101010; color: #FFFFFF; border: 3px solid #101010; padding: clamp(24px, 2.8vw, 36px); box-shadow: 9px 9px 0 var(--ac); display: flex; flex-direction: column;">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 18px;">
+            <p style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--bg); margin: 0;">Vitalício</p>
+            <span style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #101010; background: var(--bg); padding: 6px 10px;">Mais escolhido</span>
+          </div>
+          <p style="font-weight: 800; font-size: clamp(36px, 4.2vw, 56px); line-height: 1; letter-spacing: -0.045em; margin: 0; color: var(--bg);">R$ 399<span style="font-size: 0.4em; color: #A8A8A0; letter-spacing: -0.01em;"> à vista</span></p>
+          <p style="font-size: 15.5px; font-weight: 500; line-height: 1.55; margin: 16px 0 8px; color: #C6C6BE;">Paga uma vez. É seu pra sempre.</p>
+          <p style="font-size: 15.5px; font-weight: 500; line-height: 1.55; margin: 0 0 24px; color: #C6C6BE;">4 meses no mensal custam <strong style="color: #FFFFFF; font-weight: 800;">R$ 400</strong>. O vitalício custa <strong style="color: #FFFFFF; font-weight: 800;">R$ 399</strong> — e não acaba nunca.</p>
+          <a href="#cta-final" style="margin-top: auto; font-weight: 800; font-size: 13.5px; letter-spacing: 0.04em; text-transform: uppercase; color: #101010; background: var(--bg); padding: 17px 24px; min-height: 56px; display: inline-flex; align-items: center; justify-content: center;">Quero o vitalício</a>
+        </div>
+      </div>
+
+      <p class="fu" style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 12px; line-height: 1.6; margin: 18px 0 0; text-align: center;">Pix, cartão ou boleto · Acesso imediato · Garantia de 30 dias</p>
+    </div>
+  </section>
+
+  <section style="background: #FFFFFF; border-bottom: 3px solid #101010;">
+    <div class="wrap" style="padding-block: clamp(50px, 7vw, 100px);">
+      <div class="fu" style="margin-bottom: clamp(30px, 3.6vw, 46px);">
+        <p style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #4A4A44; margin: 0 0 20px;">06 — O que te segura</p>
+        <h2 style="font-weight: 800; font-size: clamp(27px, 4vw, 52px); line-height: 0.98; letter-spacing: -0.035em; text-transform: uppercase; margin: 0; max-width: 16ch;">Vamos falar do que você está pensando agora</h2>
+      </div>
+
+      <div class="g2 fu">
+        <article style="border-top: 3px solid #101010; padding-top: clamp(18px, 2vw, 24px);">
+          <h3 style="font-weight: 800; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.18; letter-spacing: -0.022em; text-transform: uppercase; margin: 0 0 14px;">“A IA vai substituir isso em 6 meses.”</h3>
+          <p style="font-size: 15.5px; font-weight: 500; line-height: 1.58; margin: 0 0 12px;">Vai substituir quem só sabe copiar e colar prompt. Não vai substituir quem entende o que está sendo construído.</p>
+          <p style="font-size: 15.5px; font-weight: 500; line-height: 1.58; margin: 0;">É a mesma lógica da calculadora: ela não acabou com os contadores. Acabou com quem só sabia somar.</p>
+        </article>
+
+        <article style="border-top: 3px solid #101010; padding-top: clamp(18px, 2vw, 24px);">
+          <h3 style="font-weight: 800; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.18; letter-spacing: -0.022em; text-transform: uppercase; margin: 0 0 14px;">“Eu não sei programar nada.”</h3>
+          <p style="font-size: 15.5px; font-weight: 500; line-height: 1.58; margin: 0 0 12px;">Esse é o perfil da maioria dos nossos alunos. O curso foi desenhado pra quem nunca escreveu uma linha.</p>
+          <p style="font-size: 15.5px; font-weight: 500; line-height: 1.58; margin: 0;">Você não vai decorar sintaxe. Vai aprender a conduzir a IA e a entender o que ela devolve.</p>
+        </article>
+
+        <article style="border-top: 3px solid #101010; padding-top: clamp(18px, 2vw, 24px);">
+          <h3 style="font-weight: 800; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.18; letter-spacing: -0.022em; text-transform: uppercase; margin: 0 0 14px;">“Tem curso grátis no YouTube.”</h3>
+          <p style="font-size: 15.5px; font-weight: 500; line-height: 1.58; margin: 0 0 12px;">Tem. E é bom. O problema nunca foi a falta de conteúdo — foi o excesso. São 10.000 aulas soltas, sem ordem, sem ninguém pra dizer se você está no caminho certo.</p>
+          <p style="font-size: 15.5px; font-weight: 500; line-height: 1.58; margin: 0;">Você não está pagando por informação. Está pagando pela <strong style="font-weight: 800;">sequência</strong> e por <strong style="font-weight: 800;">alguém pra perguntar.</strong></p>
+        </article>
+
+        <article style="border-top: 3px solid #101010; padding-top: clamp(18px, 2vw, 24px);">
+          <h3 style="font-weight: 800; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.18; letter-spacing: -0.022em; text-transform: uppercase; margin: 0 0 14px;">“É caro.”</h3>
+          <p style="font-size: 15.5px; font-weight: 500; line-height: 1.58; margin: 0 0 12px;">R$ 399 é o preço de <strong style="font-weight: 800;">um</strong> site simples entregue pra um cliente pequeno. No mensal são R$ 100 — menos de R$ 3,50 por dia.</p>
+          <p style="font-size: 15.5px; font-weight: 500; line-height: 1.58; margin: 0;">E se não servir, você tem 30 dias pra pedir tudo de volta. O risco não é seu.</p>
+        </article>
+
+        <article style="border-top: 3px solid #101010; padding-top: clamp(18px, 2vw, 24px);">
+          <h3 style="font-weight: 800; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.18; letter-spacing: -0.022em; text-transform: uppercase; margin: 0 0 14px;">“Não tenho tempo.”</h3>
+          <p style="font-size: 15.5px; font-weight: 500; line-height: 1.58; margin: 0 0 12px;">Ninguém tem. Por isso a trilha é em blocos curtos, e as aulas ficam gravadas. Sumiu duas semanas? Volta exatamente onde parou.</p>
+          <p style="font-size: 15.5px; font-weight: 500; line-height: 1.58; margin: 0;">A pergunta real é: daqui a 6 meses, você prefere ter 6 meses de “sem tempo” ou 6 meses de sites no portfólio?</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: var(--ac); color: #FFFFFF; border-bottom: 3px solid #101010;">
+    <div class="wrap" style="padding-block: clamp(50px, 7vw, 98px);">
+      <div class="fu" style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: clamp(22px, 3vw, 42px);">
+        <svg width="76" height="76" viewBox="0 0 24 24" fill="none" stroke="var(--bg)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M12 2.6 4.2 5.8v6.1c0 4.7 3.2 8.2 7.8 9.5 4.6-1.3 7.8-4.8 7.8-9.5V5.8L12 2.6Z"></path><path d="M8.4 12.2 11 14.8l4.6-5"></path></svg>
+        <div style="flex: 1 1 360px; min-width: 0;">
+          <p style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bg); margin: 0 0 18px;">07 — Garantia</p>
+          <h2 style="font-weight: 800; font-size: clamp(27px, 3.9vw, 50px); line-height: 0.98; letter-spacing: -0.035em; text-transform: uppercase; margin: 0 0 22px; color: #FFFFFF;">30 dias de garantia incondicional</h2>
+          <p style="font-size: clamp(16px, 1.2vw, 18px); font-weight: 500; line-height: 1.6; margin: 0 0 14px; max-width: 56ch; color: #DDE2FA;">Entra, assiste tudo, faz as aulas, entra na mentoria. Se em 30 dias você achar que não era pra você — manda uma mensagem e devolvemos 100% do valor.</p>
+          <p style="font-size: clamp(16px, 1.2vw, 18px); font-weight: 500; line-height: 1.6; margin: 0 0 24px; max-width: 56ch; color: #DDE2FA;">Sem formulário, sem entrevista de retenção, sem pergunta.</p>
+          <p style="font-weight: 800; font-size: clamp(19px, 2.1vw, 28px); line-height: 1.12; letter-spacing: -0.03em; text-transform: uppercase; color: var(--bg); margin: 0; max-width: 26ch;">O risco é todo nosso. O único jeito de você sair perdendo é não tentar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: #101010; color: #FFFFFF; border-bottom: 3px solid #101010;">
+    <div class="wrap" style="padding-block: clamp(44px, 5.8vw, 82px);">
+      <div class="fu" style="border-left: 6px solid var(--bg); padding-left: clamp(18px, 2.4vw, 30px); max-width: 60ch;">
+        <p style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bg); margin: 0 0 18px;">08 — Vagas</p>
+        <h2 style="font-weight: 800; font-size: clamp(23px, 2.9vw, 38px); line-height: 1.02; letter-spacing: -0.034em; text-transform: uppercase; margin: 0 0 18px; color: #FFFFFF;">Por que as vagas são limitadas</h2>
+        <p style="font-size: clamp(15.5px, 1.15vw, 17.5px); font-weight: 500; line-height: 1.6; margin: 0 0 14px; color: #C6C6BE;">A mentoria individual é o coração do Atlas Code — e mentoria individual tem limite de agenda.</p>
+        <p style="font-size: clamp(15.5px, 1.15vw, 17.5px); font-weight: 500; line-height: 1.6; margin: 0 0 14px; color: #C6C6BE;">Abrimos <span class="ph" style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 0.9em; color: #101010; background: var(--bg); outline: 2px dashed var(--bg); outline-offset: 3px; padding: 1px 5px;">[Nº]</span> vagas por turma. Quando lotam, a inscrição fecha até a próxima.</p>
+        <p style="font-size: clamp(15.5px, 1.15vw, 17.5px); font-weight: 500; line-height: 1.6; margin: 0; color: #C6C6BE;">Não é gatilho de marketing. É a conta de quantas pessoas cabem numa agenda real sem a mentoria virar fila de espera.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="background: #FFFFFF; border-bottom: 3px solid #101010;">
+    <div class="wrap" style="padding-block: clamp(50px, 7vw, 100px);">
+      <div class="fu" style="margin-bottom: clamp(26px, 3.2vw, 40px);">
+        <p style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #4A4A44; margin: 0 0 20px;">09 — Dúvidas</p>
+        <h2 style="font-weight: 800; font-size: clamp(27px, 4vw, 52px); line-height: 0.98; letter-spacing: -0.035em; text-transform: uppercase; margin: 0;">Perguntas que todo mundo faz</h2>
+      </div>
+
+      <div class="fu" style="border-top: 3px solid #101010; max-width: 84ch;">
+        <details style="border-bottom: 2px solid #101010;">
+          <summary style="display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: clamp(18px, 1.9vw, 22px) 0; min-height: 56px;">
+            <span style="font-weight: 800; font-size: clamp(15.5px, 1.25vw, 18px); line-height: 1.3; letter-spacing: -0.018em; text-transform: uppercase;">Preciso saber programar pra começar?</span>
+            <svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ac)" stroke-width="3" stroke-linecap="round" style="flex-shrink: 0;"><path d="M12 5v14M5 12h14"></path></svg>
+          </summary>
+          <p style="font-size: 15.5px; font-weight: 500; line-height: 1.6; margin: 0 0 clamp(18px, 2vw, 24px); max-width: 60ch;">Não. O curso começa do absoluto zero — instalação, primeiro arquivo, primeira linha. Se você sabe usar um computador, você consegue.</p>
+        </details>
+
+        <details style="border-bottom: 2px solid #101010;">
+          <summary style="display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: clamp(18px, 1.9vw, 22px) 0; min-height: 56px;">
+            <span style="font-weight: 800; font-size: clamp(15.5px, 1.25vw, 18px); line-height: 1.3; letter-spacing: -0.018em; text-transform: uppercase;">E se eu já programo um pouco? Vai ser raso demais?</span>
+            <svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ac)" stroke-width="3" stroke-linecap="round" style="flex-shrink: 0;"><path d="M12 5v14M5 12h14"></path></svg>
+          </summary>
+          <p style="font-size: 15.5px; font-weight: 500; line-height: 1.6; margin: 0 0 clamp(18px, 2vw, 24px); max-width: 60ch;">Não. Quem já tem base pula a fundação e vai direto pro que muda o jogo: fluxo de trabalho com IA, arquitetura e entrega pro cliente.</p>
+        </details>
+
+        <details style="border-bottom: 2px solid #101010;">
+          <summary style="display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: clamp(18px, 1.9vw, 22px) 0; min-height: 56px;">
+            <span style="font-weight: 800; font-size: clamp(15.5px, 1.25vw, 18px); line-height: 1.3; letter-spacing: -0.018em; text-transform: uppercase;">Quanto tempo preciso dedicar por dia?</span>
+            <svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ac)" stroke-width="3" stroke-linecap="round" style="flex-shrink: 0;"><path d="M12 5v14M5 12h14"></path></svg>
+          </summary>
+          <p style="font-size: 15.5px; font-weight: 500; line-height: 1.6; margin: 0 0 clamp(18px, 2vw, 24px); max-width: 60ch;">De <span class="ph" style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 0.9em; color: var(--bg); background: var(--ac); outline: 2px dashed #101010; outline-offset: 3px; padding: 1px 5px;">[30 a 40 min]</span> já te mantém andando. As aulas são curtas e gravadas — você faz no seu horário.</p>
+        </details>
+
+        <details style="border-bottom: 2px solid #101010;">
+          <summary style="display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: clamp(18px, 1.9vw, 22px) 0; min-height: 56px;">
+            <span style="font-weight: 800; font-size: clamp(15.5px, 1.25vw, 18px); line-height: 1.3; letter-spacing: -0.018em; text-transform: uppercase;">Como funciona a mentoria individual?</span>
+            <svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ac)" stroke-width="3" stroke-linecap="round" style="flex-shrink: 0;"><path d="M12 5v14M5 12h14"></path></svg>
+          </summary>
+          <p style="font-size: 15.5px; font-weight: 500; line-height: 1.6; margin: 0 0 clamp(18px, 2vw, 24px); max-width: 60ch;">Você agenda, leva sua dúvida ou seu projeto, e sai da sessão com o problema resolvido. É o seu erro, no seu código — não um conteúdo genérico. <span class="ph" style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 0.9em; color: var(--bg); background: var(--ac); outline: 2px dashed #101010; outline-offset: 3px; padding: 1px 5px;">[FORMATO E FREQUÊNCIA]</span></p>
+        </details>
+
+        <details style="border-bottom: 2px solid #101010;">
+          <summary style="display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: clamp(18px, 1.9vw, 22px) 0; min-height: 56px;">
+            <span style="font-weight: 800; font-size: clamp(15.5px, 1.25vw, 18px); line-height: 1.3; letter-spacing: -0.018em; text-transform: uppercase;">Como recebo o acesso?</span>
+            <svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ac)" stroke-width="3" stroke-linecap="round" style="flex-shrink: 0;"><path d="M12 5v14M5 12h14"></path></svg>
+          </summary>
+          <p style="font-size: 15.5px; font-weight: 500; line-height: 1.6; margin: 0 0 clamp(18px, 2vw, 24px); max-width: 60ch;">Na hora. Assim que o pagamento é confirmado, o login cai no seu e-mail e você já pode assistir a primeira aula.</p>
+        </details>
+
+        <details style="border-bottom: 2px solid #101010;">
+          <summary style="display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: clamp(18px, 1.9vw, 22px) 0; min-height: 56px;">
+            <span style="font-weight: 800; font-size: clamp(15.5px, 1.25vw, 18px); line-height: 1.3; letter-spacing: -0.018em; text-transform: uppercase;">Qual a diferença entre o mensal e o vitalício?</span>
+            <svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ac)" stroke-width="3" stroke-linecap="round" style="flex-shrink: 0;"><path d="M12 5v14M5 12h14"></path></svg>
+          </summary>
+          <p style="font-size: 15.5px; font-weight: 500; line-height: 1.6; margin: 0 0 clamp(18px, 2vw, 24px); max-width: 60ch;">O conteúdo é o mesmo. No mensal você paga R$ 100 enquanto quiser continuar. No vitalício paga R$ 399 uma vez e o acesso é seu pra sempre. <span class="ph" style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 0.9em; color: var(--bg); background: var(--ac); outline: 2px dashed #101010; outline-offset: 3px; padding: 1px 5px;">[ATUALIZAÇÕES INCLUSAS?]</span></p>
+        </details>
+
+        <details style="border-bottom: 2px solid #101010;">
+          <summary style="display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: clamp(18px, 1.9vw, 22px) 0; min-height: 56px;">
+            <span style="font-weight: 800; font-size: clamp(15.5px, 1.25vw, 18px); line-height: 1.3; letter-spacing: -0.018em; text-transform: uppercase;">E se eu não gostar?</span>
+            <svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ac)" stroke-width="3" stroke-linecap="round" style="flex-shrink: 0;"><path d="M12 5v14M5 12h14"></path></svg>
+          </summary>
+          <p style="font-size: 15.5px; font-weight: 500; line-height: 1.6; margin: 0 0 clamp(18px, 2vw, 24px); max-width: 60ch;">Você tem 30 dias pra pedir reembolso integral. Sem justificativa, sem burocracia. Devolvemos e seguimos amigos.</p>
+        </details>
+
+        <details style="border-bottom: 2px solid #101010;">
+          <summary style="display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: clamp(18px, 1.9vw, 22px) 0; min-height: 56px;">
+            <span style="font-weight: 800; font-size: clamp(15.5px, 1.25vw, 18px); line-height: 1.3; letter-spacing: -0.018em; text-transform: uppercase;">Vou ficar dependente da IA?</span>
+            <svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ac)" stroke-width="3" stroke-linecap="round" style="flex-shrink: 0;"><path d="M12 5v14M5 12h14"></path></svg>
+          </summary>
+          <p style="font-size: 15.5px; font-weight: 500; line-height: 1.6; margin: 0 0 clamp(18px, 2vw, 24px); max-width: 60ch;">Ao contrário. Depender é usar sem entender. Aqui você aprende a ler o que a IA escreveu, achar o erro e corrigir — é isso que te torna o profissional, e não o operador.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="cta-final" style="background: var(--bg); border-bottom: 3px solid #101010; position: relative; overflow: hidden;">
+    <div aria-hidden="true" style="position: absolute; bottom: -120px; right: -120px; width: 420px; height: 420px; pointer-events: none; transform: rotate(45deg);">
+      <svg width="420" height="420" viewBox="0 0 420 420" fill="none" stroke="var(--ac)" stroke-width="3" opacity="0.3">
+        <rect x="10" y="10" width="400" height="400"></rect>
+        <rect x="80" y="80" width="260" height="260"></rect>
+        <rect x="150" y="150" width="120" height="120"></rect>
+      </svg>
+    </div>
+
+    <div class="wrap" style="position: relative; padding-block: clamp(54px, 7.6vw, 112px);">
+      <div class="fu" style="max-width: 42ch;">
+        <h2 style="font-weight: 800; font-size: clamp(30px, 4.6vw, 60px); line-height: 0.94; letter-spacing: -0.042em; text-transform: uppercase; margin: 0 0 clamp(22px, 2.8vw, 32px);">Daqui a 6 meses você vai estar em um dos dois lugares.</h2>
+        <p style="font-size: clamp(16px, 1.25vw, 18.5px); font-weight: 500; line-height: 1.6; margin: 0 0 15px;">No primeiro, é setembro de novo. Você continua com as mesmas 40 abas abertas, o mesmo curso parado na aula 6, a mesma frase na cabeça: <em>“ano que vem eu começo.”</em></p>
+        <p style="font-size: clamp(16px, 1.25vw, 18.5px); font-weight: 500; line-height: 1.6; margin: 0 0 15px;">No segundo, você tem sites no ar. Tem portfólio. Já cobrou pelo menos uma vez por algo que você construiu.</p>
+        <p style="font-size: clamp(16px, 1.25vw, 18.5px); font-weight: 500; line-height: 1.6; margin: 0 0 clamp(28px, 3.4vw, 40px);">A diferença entre os dois não é talento. É ter começado com o mapa certo — e ter alguém pra chamar quando travar.</p>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px;">
+          <a href="#oferta" style="font-weight: 800; font-size: clamp(14px, 1.1vw, 16px); letter-spacing: 0.04em; text-transform: uppercase; color: var(--bg); background: #101010; padding: 22px 40px; min-height: 62px; display: inline-flex; align-items: center; box-shadow: 7px 7px 0 var(--ac);">Quero meu acesso agora</a>
+          <p style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 12px; line-height: 1.6; margin: 0;">Acesso imediato<br>30 dias de garantia · Pix, cartão ou boleto</p>
+        </div>
+      </div>
+
+      <div class="fu" style="margin-top: clamp(40px, 5vw, 68px); background: #FFFFFF; border: 3px solid #101010; padding: clamp(22px, 2.6vw, 34px); max-width: 60ch;">
+        <p style="font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ac); margin: 0 0 16px;">P.S.</p>
+        <p style="font-size: 15.5px; font-weight: 500; line-height: 1.6; margin: 0 0 13px;">Você entra hoje. Assiste tudo, entra na comunidade, usa a mentoria individual. Se em 30 dias achar que não era pra você, pede o dinheiro de volta e recebe 100%.</p>
+        <p style="font-size: 15.5px; font-weight: 500; line-height: 1.6; margin: 0 0 13px;">Você já perdeu mais do que R$ 399 em cursos que não terminou. A diferença é que naqueles não tinha ninguém pra te destravar — e aqui tem.</p>
+        <p style="font-weight: 800; font-size: 16.5px; line-height: 1.35; text-transform: uppercase; letter-spacing: -0.018em; margin: 0;">As vagas de mentoria da turma são limitadas. Quando fecham, fecham.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background: #101010; color: #A8A8A0;">
+    <div class="wrap" style="padding-block: clamp(30px, 3.6vw, 46px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px;">
+      <span style="font-weight: 800; font-size: 14px; letter-spacing: -0.01em; text-transform: uppercase; color: var(--bg);">Atlas Code</span>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 11.5px;">
+        <a href="#" style="color: #A8A8A0; min-height: 44px; display: inline-flex; align-items: center;">Política de Privacidade</a>
+        <a href="#" style="color: #A8A8A0; min-height: 44px; display: inline-flex; align-items: center;">Termos de Uso</a>
+        <span class="ph" style="color: #101010; background: var(--bg); outline: 2px dashed var(--bg); outline-offset: 3px; padding: 1px 5px;">[RAZÃO SOCIAL · CNPJ]</span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script data-dc-script data-props='{"corDeFundo":{"editor":"color","default":"#FFE14D","options":["#FFE14D","#FF6B35","#7DE8A8","#F2F0E8"],"section":"Tema"},"corDeDestaque":{"editor":"color","default":"#1B34C4","options":["#1B34C4","#101010","#C4360F","#6E2FD1"],"section":"Tema"},"marcarPlaceholders":{"editor":"boolean","default":true,"section":"Tema"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var mostrar = this.props.marcarPlaceholders;
+    if (mostrar === undefined || mostrar === null) { mostrar = true; }
+    return {
+      fundo: this.props.corDeFundo ?? '#FFE14D',
+      accent: this.props.corDeDestaque ?? '#1B34C4',
+      phClass: mostrar ? 'ph-on' : 'ph-off'
+    };
+  }
+}
+</script>
+</body>
+</html>
