@@ -22,6 +22,8 @@ Um canvas de design com dois artboards da mesma página — a versão desktop (1
 | `Mobile.dc.html` | A mesma página, artboard de 390. |
 | `canvas.json` | Posição dos quadros, notas e vista de abertura. |
 | `direcoes/` | As duas direções visuais descartadas, preservadas. |
+| `build-site.mjs` | Gera `dist/` a partir do `Main.dc.html`. |
+| `dist/` | O site publicável. É ele que vai pro ar. |
 
 Cada `.dc.html` é autocontido: HTML, CSS e JS num arquivo só, sem dependência externa além das fontes do Google. Roda dentro de um iframe sem saída de rede, então nada de CDN.
 
@@ -64,9 +66,39 @@ Sem JS ou com `prefers-reduced-motion`, nada se esconde: a página nasce inteira
 
 ## Como abrir
 
-Os `.dc.html` são artboards de um canvas de design e esperam o runtime do editor. Para ver a página isolada, extraia o `<style>` do `<helmet>` e o corpo entre `</helmet>` e `</x-dc>`, trocando os dois valores de template (`{{accent}}` por `#FF7A3D`).
+Os `.dc.html` são artboards de um canvas de design e esperam o runtime do editor.
 
 **A animação depende de rolagem.** Num quadro renderizado inteiro, sem rolar, a página congela no primeiro instante.
+
+## O site
+
+O `Main.dc.html` é a fonte da verdade; o site que vai pro ar é **gerado** a
+partir dele. Editou o artboard, rode:
+
+```bash
+node build-site.mjs
+```
+
+O que o build resolve, que o canvas resolvia sozinho:
+
+- **Desembrulho** — o `<helmet>` vira `<head>`, o `support.js` sai, e
+  `{{accent}}` recebe o `#FF7A3D` que era o default do prop de tema.
+- **A lógica de movimento** — dentro do canvas ela é uma `class Component
+  extends DCLogic`, instanciada pelo editor. Desta classe a página só usa
+  `this.props`; o resto é DOM puro. Então o build a acompanha de um `DCLogic`
+  mínimo e chama `componentDidMount()` quando o documento está pronto.
+- **`<meta name="viewport">`**, que o artboard não tinha por não precisar.
+- **Título, descrição e Open Graph.**
+- **A faixa de aviso no topo**, dizendo que o curso não existe e que os números
+  são fictícios. Dentro do canvas isso estava claro pelo contexto e por este
+  README; num link público, não estava em lugar nenhum.
+
+Conferido em 1440, 1100, 768 e 375 — sem rolagem lateral, e os 64 elementos de
+entrada chegam visíveis em todas.
+
+## No ar
+
+<https://atlas-code-visual-atlas.vercel.app> — deploy a cada push na `main`.
 
 ## Licença
 
