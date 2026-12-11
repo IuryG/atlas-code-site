@@ -2,6 +2,10 @@
 
 Landing page de vendas para um curso de criação de sites com IA. **Peça conceitual de portfólio.**
 
+**No ar:** https://atlas-code-indol.vercel.app
+
+![Atlas Code](docs/captura.jpg)
+
 > ### ⚠️ Os dados desta página são fictícios
 >
 > Depoimentos, nomes, cidades, nota de avaliação (4,9), número de alunos, quantidade de vagas, mentores e valores do stack foram **criados para a demonstração**. Nada aqui é resultado real de aluno, e o curso não existe como produto.
